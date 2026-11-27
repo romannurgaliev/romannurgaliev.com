@@ -22,6 +22,14 @@
   --bar-bg: rgba(255, 255, 255, 0.92);   /* sticky bars, under a blur */
   --edge: rgba(17, 17, 17, 0.06);        /* hairline around a screenshot */
   --shadow: rgba(17, 17, 17, 0.08);      /* toast */
+
+  /* Case accent colours for the home card tiles: shown while the
+     gradient image loads, or if it fails */
+  --tint-brighty: #CDEBC4;
+  --tint-vpn: #C2DAF7;
+  --tint-dedust: #FBD3A0;
+  --tint-antara: #FBC6B8;
+  --tint-podcast: #F8E790;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
   /* Type scale: seven sizes, two weights (400 / 500). Nothing else.
@@ -454,6 +462,24 @@ a.case-card .case-title {
   padding-block: 8px;
   container-type: inline-size;
 }
+
+/* Accent tiles: each case gets its own colour as a soft, blurred gradient
+   image (bands and blobs of light, ~2 KB each, generated, not photos), with
+   fine grain on top. The grain is an SVG noise layer blended with
+   soft-light, so it adds texture without adding colour. */
+.case-thumb--tint {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    var(--tint-img) center / cover no-repeat,
+    var(--tint);
+  background-blend-mode: soft-light, normal, normal;
+}
+
+.case-thumb--brighty { --tint: var(--tint-brighty); --tint-img: url("work/images/brighty/tile-bg-480.webp"); }
+.case-thumb--vpn     { --tint: var(--tint-vpn);     --tint-img: url("work/images/vpn/tile-bg-480.webp"); }
+.case-thumb--dedust  { --tint: var(--tint-dedust);  --tint-img: url("work/images/questhub/tile-bg-480.webp"); }
+.case-thumb--antara  { --tint: var(--tint-antara);  --tint-img: url("work/images/antara/tile-bg-480.webp"); }
+.case-thumb--podcast { --tint: var(--tint-podcast); --tint-img: url("work/images/podcast/tile-bg-480.webp"); }
 
 /* A fixed height from the tile width (cqi), not aspect-ratio: Safari treats
    an aspect-ratio height as unknown, so the pictures' 100% height fails.
