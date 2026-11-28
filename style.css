@@ -463,8 +463,8 @@ a.case-card .case-title {
   container-type: inline-size;
 }
 
-/* Accent tiles: each case gets its own colour as a soft, blurred gradient
-   image (bands and blobs of light, ~2 KB each, generated, not photos), with
+/* Accent tiles: each case gets its own colour as a soft gradient image
+   (light folds and strands, ~2–3 KB each, generated, not photos), with
    fine grain on top. The grain is an SVG noise layer blended with
    soft-light, so it adds texture without adding colour. */
 .case-thumb--tint {
@@ -475,11 +475,11 @@ a.case-card .case-title {
   background-blend-mode: soft-light, normal, normal;
 }
 
-.case-thumb--brighty { --tint: var(--tint-brighty); --tint-img: url("work/images/brighty/tile-bg-480.webp"); }
-.case-thumb--vpn     { --tint: var(--tint-vpn);     --tint-img: url("work/images/vpn/tile-bg-480.webp"); }
-.case-thumb--dedust  { --tint: var(--tint-dedust);  --tint-img: url("work/images/questhub/tile-bg-480.webp"); }
-.case-thumb--antara  { --tint: var(--tint-antara);  --tint-img: url("work/images/antara/tile-bg-480.webp"); }
-.case-thumb--podcast { --tint: var(--tint-podcast); --tint-img: url("work/images/podcast/tile-bg-480.webp"); }
+.case-thumb--brighty { --tint: var(--tint-brighty); --tint-img: url("work/images/brighty/tile-fold-480.webp"); }
+.case-thumb--vpn     { --tint: var(--tint-vpn);     --tint-img: url("work/images/vpn/tile-fold-480.webp"); }
+.case-thumb--dedust  { --tint: var(--tint-dedust);  --tint-img: url("work/images/questhub/tile-fold-480.webp"); }
+.case-thumb--antara  { --tint: var(--tint-antara);  --tint-img: url("work/images/antara/tile-fold-480.webp"); }
+.case-thumb--podcast { --tint: var(--tint-podcast); --tint-img: url("work/images/podcast/tile-fold-480.webp"); }
 
 /* A fixed height from the tile width (cqi), not aspect-ratio: Safari treats
    an aspect-ratio height as unknown, so the pictures' 100% height fails.
