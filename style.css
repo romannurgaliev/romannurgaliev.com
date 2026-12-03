@@ -26,6 +26,7 @@
   /* Case accent colours for the home card tiles: shown while the
      gradient image loads, or if it fails */
   --tint-brighty: #CDEBC4;
+  --tint-donuts: #C4E6FA;
   --tint-vpn: #C2DAF7;
   --tint-dedust: #FBD3A0;
   --tint-antara: #FBC6B8;
@@ -476,6 +477,7 @@ a.case-card .case-title {
 }
 
 .case-thumb--brighty { --tint: var(--tint-brighty); --tint-img: url("work/images/brighty/tile-fold-480.webp"); }
+.case-thumb--donuts  { --tint: var(--tint-donuts);  --tint-img: url("work/images/donuts/tile-fold-ton-480.webp"); }
 .case-thumb--vpn     { --tint: var(--tint-vpn);     --tint-img: url("work/images/vpn/tile-fold-480.webp"); }
 .case-thumb--dedust  { --tint: var(--tint-dedust);  --tint-img: url("work/images/questhub/tile-fold-480.webp"); }
 .case-thumb--antara  { --tint: var(--tint-antara);  --tint-img: url("work/images/antara/tile-fold-480.webp"); }
