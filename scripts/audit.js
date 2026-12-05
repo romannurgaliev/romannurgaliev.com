@@ -231,6 +231,8 @@ for (const [page, s] of Object.entries(html)) {
   for (const t of tags(s, 'nav')) if (!attr(t, 'aria-label')) report(page, 'a <nav> without aria-label');
   for (const t of tags(s, 'a')) {
     if (attr(t, 'target') === '_blank' && !/noopener/.test(attr(t, 'rel') || '')) report(page, `${attr(t, 'href')}: target=_blank without rel=noopener`);
+    // Every outside link opens in a new tab, so the reader keeps the portfolio open
+    if (/^https?:/.test(attr(t, 'href') || '') && attr(t, 'target') !== '_blank') report(page, `${attr(t, 'href')}: outside link without target=_blank`);
   }
   for (const t of tags(s, 'iframe')) if (!attr(t, 'title')) report(page, 'an <iframe> without title');
   if (!/class="skip-link" href="#main"/.test(s)) report(page, 'no skip link');
@@ -289,7 +291,8 @@ for (const m of css.matchAll(/font-size:\s*var\(--fs-[a-z]+\)/g)) {
 }
 
 // Class selectors nobody uses
-const code = Object.values(html).join('\n') + ['case-media.js', 'case-nav.js', 'copy-email.js'].map(read).join('\n');
+// cv-print.html (the full CV, source of cv.pdf) still uses the bulleted CV classes
+const code = Object.values(html).join('\n') + ['cv-print.html', 'case-media.js', 'case-nav.js', 'copy-email.js'].map(read).join('\n');
 const classes = new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-zA-Z][\w-]*)(?=[^{}]*\{)/g)].map(m => m[1]));
 for (const c of classes) {
   if (!new RegExp(`[\\s"'.]${c}(?![\\w-])`).test(code)) report('style.css', `.${c} is not used in any page or script`);
@@ -337,16 +340,16 @@ for (const p of ['index.html', ...cases]) {
 
 // ---------- 9. CV PDF is newer than the CV ----------
 try {
-  const cvChanged = execSync('git log -1 --format=%ct -G"cv-entry|cv-section" -- index.html', { cwd: root }).toString().trim();
+  const cvChanged = execSync('git log -1 --format=%ct -G"cv-entry|cv-section" -- cv-print.html', { cwd: root }).toString().trim();
   const pdfChanged = execSync('git log -1 --format=%ct -- cv.pdf', { cwd: root }).toString().trim();
-  if (+cvChanged > +pdfChanged) report('cv.pdf', 'older than the last CV edit in index.html; run node scripts/cv-pdf.js');
+  if (+cvChanged > +pdfChanged) report('cv.pdf', 'older than the last CV edit in cv-print.html; run node scripts/cv-pdf.js');
 } catch {}
 
 // ---------- 10. Repo-only files are hidden on the live site ----------
 // Netlify serves every file in the repo, so notes and tooling at the top level
 // must be sent to 404 in _redirects. Anything not listed as part of the site here
 // is treated as repo-only.
-const siteFiles = new Set(['index.html', '404.html', 'work', 'fonts', 'style.css', 'risk-sim.css',
+const siteFiles = new Set(['index.html', '404.html', 'cv-print.html', 'work', 'fonts', 'style.css', 'risk-sim.css',
   'risk-model.js', 'risk-sim.js', 'case-nav.js', 'case-media.js', 'copy-email.js',
   'cv.pdf', 'og-image.png', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml',
   '_redirects', '_headers', 'google6d318da8ddb4333d.html']);

@@ -2,7 +2,7 @@
 
 This file is written for language models (Gemini, ChatGPT, Claude and others) that are asked to review, critique or edit this site. A human can read it too, but its first job is to give a model accurate context so it does not guess.
 
-Snapshot date: 2026-10-31. If anything below disagrees with the HTML files or the live site, the files win. Say so and point out the mismatch.
+Snapshot date: 2026-11-28. If anything below disagrees with the HTML files or the live site, the files win. Say so and point out the mismatch.
 
 ---
 
@@ -62,7 +62,7 @@ Cases, in display order. **The order is deliberate** (fintech and B2B first, the
 | 3 | VPN service — Apps & Web Account | May 2026–Present | Product designer | Web, iOS, Android, Android TV | Web account and apps for iOS, Android, and Android TV for a VPN with 275K+ monthly users; 96% stayed on the new account in an A/B test. |
 | 4 | DeDust.io — TON Explorer & Quest Hub | Mar–Sep 2025 | Product designer | Web, Telegram Mini App | Quest Hub, a Telegram Mini App for on-chain quests with 100K+ participants, and a web explorer for TON smart-contract developers. |
 | 5 | Antara Health — Virtual Primary Care | Feb 2021–May 2024, part-time from Oct 2024 | Founding designer, 0→1 | iOS, Android, web | Patient app for iOS and Android and a web app for clinical staff; capacity grew from 206 to 800 patients per clinician. |
-| 6 | Дизайн Такой — Podcast | Dec 2018–Dec 2022 | Co-host | Audio & YouTube, in Russian | 61 episodes, 482K plays, 101K listeners; the most-listened podcast in DevCrowd's 2023 survey of product designers. |
+| 6 | Дизайн Такой — Podcast | Dec 2018–Dec 2022 | Co-host | Audio & YouTube, in Russian | Co-hosted Russian-language design podcast: 61 episodes, 482K plays, 101K listeners; the most-listened podcast in DevCrowd's 2023 survey of product designers. |
 
 Facts that look odd but are intentional:
 - **The VPN company is never named**, anywhere on the site. Don't suggest naming it. (The bio mentions Surfshark as a competitor, not the employer.)
@@ -70,7 +70,7 @@ Facts that look odd but are intentional:
 - **Years appear on case pages and in the CV, not on home cards.**
 - **The podcast is in Russian** and has a different meta layout from the other cases.
 
-Case page anatomy: title + period → lead paragraph → one-line outcome (not on the podcast) → meta pills (Role → Platform → Team → Location; Team is left out where there's nothing to say) → sections, each with one heading → Previous / Up next. Section headings per page:
+Case page anatomy: title + period → lead paragraph → meta pills (Role → Platform → Team → Location; Team is left out where there's nothing to say) → sections, each with one heading → Previous / Up next. Section headings per page:
 
 - Brighty: Overview · Trading Terminal · Cross-Margin Risk Simulator · Brighty Business · KYB Onboarding · Outcome
 - donuts.tg: Overview · What I Did · Checkout · Merchant Dashboard · Outcome

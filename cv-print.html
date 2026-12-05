@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — Roman Nurgaliev</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Source of cv.pdf: the full CV with every bullet. The home page shows a
+     one-line-per-role summary; scripts/cv-pdf.js reads this file, not index.html.
+     Not linked anywhere and not in the sitemap. -->
+<body>
+  <main class="content" id="main">
+    <section id="cv" class="section cv">
+      <div class="section-head">
+        <h2 class="section-title">CV</h2>
+        <a class="cv-download" href="cv.pdf" download="Roman-Nurgaliev-CV.pdf">Download PDF</a>
+      </div>
+
+        <section class="cv-section">
+          <p class="cv-section-label">Experience</p>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-company">VPN service</span>
+              <span class="cv-entry-period">May 2026–Present</span>
+            </div>
+            <p class="cv-entry-role">Product Designer · Remote</p>
+            <ul class="cv-entry-list">
+              <li>Own product design for a VPN with 275K+ monthly users in Telegram and 40,000 daily on the web: web account, landing page, and iOS, Android and Android TV apps.</li>
+              <li>Pitched a redesign of the long-unchanged web account until it was prioritized; in a PostHog A/B test 96% stayed on the new one, and everyone moved over.</li>
+              <li>Redesigned pricing and billing: plan grid, plan changes, carry-over traffic, and every state from usage warning to grace period, expiry and ban.</li>
+              <li>Shipped split tunneling for apps and sites; now designing settings for restrictive networks that warn wherever a change can break the connection.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-company">Brighty</span>
+              <span class="cv-entry-period">Oct 2025–Apr 2026</span>
+            </div>
+            <p class="cv-entry-role">Product Designer · Switzerland, remote</p>
+            <ul class="cv-entry-list">
+              <li>Sole designer on a 50x-leverage perps and spot trading terminal and on Brighty Business; took the terminal to public release with one frontend engineer, on a design system I built.</li>
+              <li>Designed a cross-margin risk simulator: traders run a crash scenario and see every liquidation price move. Worked out the risk model with the product owner; built the prototype myself in Claude Code.</li>
+              <li>Redesigned business KYB onboarding: mapped every field and document, removed duplicate inputs, proposed product access after a short first stage.</li>
+              <li>Took it through review with engineering and compliance; benchmarked Brighty Business against six B2B finance products on approvals, roles and audit.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-company">DeDust.io</span>
+              <span class="cv-entry-period">Mar–Sep 2025</span>
+            </div>
+            <p class="cv-entry-role">Product Designer · Dubai, remote</p>
+            <ul class="cv-entry-list">
+              <li>Designed a TON explorer for smart-contract developers, where one transaction can fan out into 99 messages, with three levels of detail: plain-language summary, trace graph, raw TL-B cells. Took it to a working build with one engineer.</li>
+              <li>Designed ABI upload, live in the build: an unknown contract becomes get-methods callable in the browser, with decoded results, op and exit codes.</li>
+              <li>Rebranded BroBot into Quest Hub, a Telegram Mini App for on-chain quests with 100K+ participants: migration for $BROBOT holders, XP tiers with soulbound-token rewards, partner campaigns.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-company">donuts.tg</span>
+              <span class="cv-entry-period">Jul–Dec 2024</span>
+            </div>
+            <p class="cv-entry-role">Founding Product Designer · Remote</p>
+            <ul class="cv-entry-list">
+              <li>Designed a TON crypto payment gateway from zero to live merchant payments in beta: checkout, merchant dashboard, admin panel.</li>
+              <li>Designed checkout for irreversible payments in volatile tokens: a 10-minute window with a 60-second rate lock, a re-quote showing old and new amounts, recovery from insufficient funds.</li>
+              <li>Designed merchant tools: multi-store setup, API keys, webhooks, staff roles, and a balance split into available funds and a 48-hour refund reserve.</li>
+              <li>Interviewed merchants on accounting, taxes and the processors they use; reworked the dashboard home around fiat earnings, currency breakdown and the rate locked at each payment.</li>
+            </ul>
+            <p class="cv-entry-note">Closed in December 2024: merchants needed networks beyond TON, and the next step required a banking license.</p>
+          </div>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-company">Antara Health</span>
+              <span class="cv-entry-period">Feb 2021–May 2024</span>
+            </div>
+            <p class="cv-entry-role">Founding Product Designer · Nairobi, Kenya (on-site 2022–2023)</p>
+            <ul class="cv-entry-list">
+              <li>First designer, before any product existed: took the patient app and Scribe, the care team’s web app, from zero to launch for a primary care platform with ~40,000 members.</li>
+              <li>Designed patient queues, at-risk flags and suggested care pathways in Scribe, automating 60%+ of non-patient-facing work; capacity grew from 206 to 800 patients per clinician, protocol adherence rose 25%.</li>
+              <li>Redesigned my own onboarding after weak Mixpanel numbers; once shipped, sustained engagement rose from 33% to 55% alongside new progress tracking.</li>
+              <li>Designed WhatsApp sign-up and child dependant accounts for users with limited digital literacy; part of a growth push that brought 5,000+ subscriptions.</li>
+              <li>Hired two designers; mentored one from intern to full designer.</li>
+              <li>Tested flows with patients and clinicians before engineering: usability interviews and in-person tests in Nairobi with UX researchers.</li>
+            </ul>
+            <p class="cv-entry-note">Asked back part-time in October 2024; built a Scribe task-queue prototype with AI tools.</p>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <p class="cv-section-label">Side Projects</p>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-company">Дизайн Такой</span>
+              <span class="cv-entry-period">2018–2022</span>
+            </div>
+            <p class="cv-entry-role">Co-host</p>
+            <ul class="cv-entry-list">
+              <li>Co-hosted 61 episodes on product strategy and design process from episode one; 482K plays, 101K listeners, 4.9 rating.</li>
+              <li>Most-listened podcast in DevCrowd’s 2023 survey of Russian-speaking product designers (53% of respondents).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Hidden on the site to keep focus on recent work; scripts/cv-pdf.js still reads it, so it stays in the PDF -->
+        <section class="cv-section" hidden>
+          <p class="cv-section-label">Earlier</p>
+
+          <div class="cv-entry cv-entry--inline">
+            <span class="cv-entry-company">True Engineering</span>
+            <span class="cv-entry-role">UX Designer</span>
+            <span class="cv-entry-period">2019–2020</span>
+          </div>
+
+          <div class="cv-entry cv-entry--inline">
+            <span class="cv-entry-company">WAFL</span>
+            <span class="cv-entry-role">Designer</span>
+            <span class="cv-entry-period">2017–2018</span>
+          </div>
+
+          <div class="cv-entry cv-entry--inline">
+            <span class="cv-entry-company">Lighthouse Film Lab</span>
+            <span class="cv-entry-role">Designer</span>
+            <span class="cv-entry-period">2016–2017</span>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <p class="cv-section-label">Education</p>
+
+          <div class="cv-entry cv-entry--inline">
+            <span class="cv-entry-company">Novosibirsk State University</span>
+            <span class="cv-entry-role">Economics</span>
+            <span class="cv-entry-period">2013</span>
+          </div>
+        </section>
+    </section>
+  </main>
+</body>
+</html>

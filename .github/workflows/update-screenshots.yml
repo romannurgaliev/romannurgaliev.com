@@ -14,7 +14,7 @@ jobs:
   update:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # Must match the image in test.yml
+    # Must match the image in test.yml and visual.yml
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
     env:

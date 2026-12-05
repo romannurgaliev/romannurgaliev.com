@@ -189,6 +189,7 @@ button {
 
 /* S — meta, labels, years */
 .sidebar-email,
+.sidebar-cv,
 .skip-link,
 .cv-download,
 .cv-section-label,
@@ -208,6 +209,7 @@ button {
 .case-card .case-desc,
 .cv-entry-company,
 .cv-entry-role,
+.cv-entry-result,
 .cv-entry-list li,
 .cv-entry-note,
 .case-pager-label,
@@ -384,9 +386,10 @@ body.two-col {
   color: var(--text);
 }
 
-/* Email copies to the clipboard (copy-email.js): grey at rest,
-   black with an underline on hover */
-.sidebar-email {
+/* Email copies to the clipboard (copy-email.js), the CV link opens cv.pdf:
+   grey at rest, black with an underline on hover */
+.sidebar-email,
+.sidebar-cv {
   align-self: flex-start;
   color: var(--text-muted);
   text-decoration: underline 1px transparent;
@@ -394,8 +397,13 @@ body.two-col {
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
+.sidebar-cv {
+  margin-top: 4px;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .sidebar-email:hover {
+  .sidebar-email:hover,
+  .sidebar-cv:hover {
     color: var(--text);
     text-decoration-color: currentColor;
   }
@@ -803,16 +811,19 @@ a.contact-link {
   margin-top: 8px;
 }
 
+/* Home page CV: one line per role, "Years · Company · Role · Result".
+   Plain inline text so a long line wraps like a sentence */
 .cv-entry--inline {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   margin-bottom: 8px;
 }
 
-.cv-entry--inline .cv-entry-role::before {
-  content: "·";
-  margin-right: 8px;
+.cv-entry--inline > span + span::before {
+  content: "· ";
+  color: var(--text-muted);
+}
+
+.cv-entry-result {
+  color: var(--text);
 }
 
 /* ============================================================
@@ -883,7 +894,8 @@ body.case-page {
   padding: 0;
 }
 
-.case-page .sidebar-email {
+.case-page .sidebar-email,
+.case-page .sidebar-cv {
   display: none;
 }
 
@@ -1803,7 +1815,8 @@ body.case-page {
     gap: 16px;
   }
 
-  .sidebar-email {
+  .sidebar-email,
+  .sidebar-cv {
     display: none;
   }
 

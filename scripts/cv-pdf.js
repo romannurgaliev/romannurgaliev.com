@@ -1,5 +1,6 @@
-// Builds cv.pdf from the CV section of index.html, so the PDF never drifts
-// from the site. Run after any CV edit:
+// Builds cv.pdf from cv-print.html, the full CV with every bullet. The home
+// page #cv is a one-line-per-role summary, so the bullets live only in
+// cv-print.html. Run after any CV edit:
 //   npm i --no-save playwright && npx playwright install chromium
 //   node scripts/cv-pdf.js
 // Set CHROMIUM_PATH to use an already installed Chromium instead.
@@ -30,8 +31,8 @@ const CONTACTS = [
 (async () => {
   const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const src = await b.newPage();
-  await src.goto('file://' + ROOT + '/index.html');
-  // Reads hidden sections too (Earlier is hidden on the site but belongs in the PDF)
+  await src.goto('file://' + ROOT + '/cv-print.html');
+  // Reads hidden sections too (Earlier is hidden in the HTML but belongs in the PDF)
   const data = await src.evaluate(() => {
     const t = (el, s) => (el.querySelector(s)?.textContent || '').trim();
     return [...document.querySelectorAll('#cv .cv-section')].map(sec => ({
@@ -111,7 +112,7 @@ li::before { content: "–"; display: inline-block; width: 10px; text-indent: 0;
 ${data.map(s => `<section><h2>${esc(s.label)}</h2>${s.entries.map(e => entry(e, s.label)).join('')}</section>`).join('')}
 </body></html>`;
   // Loaded from a file so the page may read the local Inter font
-  const tmp = path.join(os.tmpdir(), 'cv-print.html');
+  const tmp = path.join(os.tmpdir(), 'cv-pdf-build.html');
   fs.writeFileSync(tmp, html);
   const p = await b.newPage();
   await p.goto('file://' + tmp, { waitUntil: 'load' });

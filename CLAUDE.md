@@ -48,7 +48,8 @@ tests/                — risk-model.js tests (see tests/README.md): `npm test`,
 case-nav.js           — case pages: hiding top bar, contents list (≥1240px)
 case-media.js         — case pages: carousels (.case-carousel), galleries (.case-gallery), looping videos (video[data-loop])
 copy-email.js         — any [data-copy] element copies its value and shows a toast
-scripts/cv-pdf.js     — builds cv.pdf from the #cv section of index.html (Playwright)
+cv-print.html         — the full CV with every bullet (noindex, not linked); source of cv.pdf
+scripts/cv-pdf.js     — builds cv.pdf from cv-print.html (Playwright)
 scripts/risk-sim-shots.js — re-shoots the two simulator stills in the Brighty carousel from the live prototype (`node scripts/risk-sim-shots.js`); run after any visible change to the simulator
 scripts/audit.js      — mechanical site checks for the periodic audit (`node scripts/audit.js`)
 .claude/skills/audit/  — the /audit procedure; .claude/hooks/audit-reminder.js reminds every 6 sessions
@@ -123,7 +124,7 @@ Home cards, in this order (the order is deliberate — fintech and B2B first). Y
 
 The case pager (Previous / Up next) must follow the same order. The VPN company is not named anywhere on the site.
 
-Home card structure: `a.case-card` > `.case-thumb` (image first) > `.case-meta` > `.case-header` (`h2.case-title`) + `p.case-desc`. No tags on cards. `.case-thumb--fill` gives a card the grey `--fill` background and the 12px radius used by the case-page figures. It is currently used on the Brighty, VPN, DeDust, Antara and podcast cards.
+Home card structure: `a.case-card` > `.case-thumb` (image first) > `.case-meta` > `.case-header` (`h2.case-title`) + `p.case-desc`. No tags on cards. `.case-thumb--fill` gives a card the grey `--fill` background and the 12px radius used by the case-page figures; the tile is 16px taller than the 17:10 picture (8px above and below), and the picture drifts 6px each way inside it on scroll (CSS scroll-driven animation, off with reduced motion). It is currently used on the Brighty, VPN, DeDust, Antara and podcast cards.
 
 Case page structure: `article.case` > `header.case-head` (h1 + period) > `.case-intro` (`p.case-lead`, then chips) > `.case-section` blocks, each with one `h2` (the contents list is built from these) > `nav.case-pager`. Figures: `.case-figure` with `.case-figure-frame` (`--phones`), `.case-carousel`, `.case-gallery`, `.case-embed`. Pull quote from an outside source (podcast, Antara): `figure.case-quote` > `blockquote` > `p`, then `figcaption` with a link to the source.
 
@@ -154,7 +155,7 @@ Animations (screen recordings, UI loops) are never animated webp or GIF — they
 
 case-media.js plays a `video[data-loop]` only while it is in view and never with reduced motion. Video width and height must be even. Encode (ffmpeg): H.264 `-c:v libx264 -preset slow -crf 26 -tune animation -movflags +faststart`; AV1 `-c:v libsvtav1 -preset 6 -crf 38 -movflags +faststart`; codecs string level from `ffprobe -show_entries stream=level`. Styles: frame rules use `:is(img, video)`.
 
-CV text lives only in the #cv section of index.html. Side Projects there lists only Дизайн Такой; Wheelie is an unreleased personal project and stays out of the CV. The Earlier section (pre-2021 jobs) has `hidden`: off the site, still in the PDF. Don't name Brighty Business competitors anywhere. After any CV edit, rebuild the PDF:
+The full CV (all bullets) lives only in cv-print.html, which builds cv.pdf. The #cv section of index.html is a summary: one line per role, "Years · Company · Role · Result", results taken from the full CV. Side Projects there lists only Дизайн Такой; Wheelie is an unreleased personal project and stays out of the CV. The Earlier section (pre-2021 jobs) has `hidden` in both files: off the site, still in the PDF. Don't name Brighty Business competitors anywhere. After any CV edit, rebuild the PDF:
 
 ```bash
 npm i --no-save playwright && npx playwright install chromium
@@ -228,4 +229,4 @@ If a push fails on auth, give Roman that command to run in his own terminal.
 
 Remote: HTTPS with a Personal Access Token in macOS Keychain. Pushing changes to `.github/workflows/` needs a token with the `workflow` scope.
 
-GitHub Actions (`.github/workflows/test.yml`) runs the simulator tests on every push; it doesn't block Netlify. Browser screenshots for CI are recorded by the "Update Linux screenshots" workflow (see tests/README.md).
+GitHub Actions (`.github/workflows/test.yml`) runs the simulator tests on every push; it doesn't block Netlify. The simulator screenshot tests run separately (`visual.yml`), only when a push touches the simulator files or its tests, so edits elsewhere on the site don't fail them. Screenshots are recorded by the "Update Linux screenshots" workflow (see tests/README.md).

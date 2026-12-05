@@ -42,8 +42,7 @@ jobs:
     name: Browser (Playwright)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # The same image records the Linux screenshots (update-screenshots.yml),
-    # so fonts render identically and the tight pixel limits hold
+    # Same image as visual.yml and update-screenshots.yml
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
     env:
@@ -51,14 +50,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci
+      # Screenshot tests (@visual) run in visual.yml, only when the simulator
+      # changes: an edit elsewhere on the page can shift the simulator by a few
+      # pixels and fail every screenshot without anything being broken
       - name: Browser tests
-        run: |
-          if ls tests/ui/screenshots/*-linux.png > /dev/null 2>&1; then
-            npx playwright test
-          else
-            echo "::warning title=No Linux screenshots yet::Screenshot tests skipped. Run the 'Update Linux screenshots' workflow once (Actions tab) to record them."
-            npx playwright test --grep-invert @visual
-          fi
+        run: npx playwright test --grep-invert @visual
       - name: Keep the report when something fails
         if: failure()
         uses: actions/upload-artifact@v7

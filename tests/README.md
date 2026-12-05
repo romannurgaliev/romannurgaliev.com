@@ -94,23 +94,31 @@ across 96 recorded states.
 | Job | What | Time |
 |---|---|---|
 | Model | `npm test`, then `npm run coverage` | ~1 min |
-| Browser | `npm run test:ui` inside `mcr.microsoft.com/playwright:v1.64.1-noble` | ~2 min |
+| Browser | `npm run test:ui` without the 9 screenshot tests, inside `mcr.microsoft.com/playwright:v1.64.1-noble` | ~2 min |
 | Mutation | Stryker, only when started by hand with "mutation" ticked | ~4 min |
 
 A red run doesn't block Netlify, which deploys on its own. It means something
 in the simulator broke. When the browser job fails, the run keeps the
 Playwright report (with screenshot diffs) as a downloadable artifact.
 
+**Screenshot tests.** The 9 screenshot tests (tagged `@visual`) run in
+`.github/workflows/visual.yml` ("Simulator screenshots"), and only when a push
+touches the simulator: `risk-sim.css`, `risk-sim.js`, `risk-model.js`,
+`tests/ui/`, `playwright.config.js` or `package*.json`. Edits to the rest of
+the site used to shift the simulator by a few pixels and fail every
+screenshot with nothing broken; now they don't start it. The cost: a
+`style.css` change that does break the simulator's look isn't caught; run
+"Simulator screenshots" by hand from the Actions tab if in doubt.
+
 **Linux screenshots.** CI compares against `tests/ui/screenshots/*-linux.png`.
 They're recorded by `.github/workflows/update-screenshots.yml` in the same
-image, so fonts render identically. Until they exist, the browser job skips
-the 9 screenshot tests (tagged `@visual`), runs the other 24, and shows a
-warning. To record or refresh them: Actions tab → "Update Linux screenshots"
-→ Run workflow. It records, checks three more runs match, and commits the
-files. Then re-run "Tests" (the bot's commit doesn't start it).
+image, so fonts render identically. To record or refresh them: Actions tab →
+"Update Linux screenshots" → Run workflow. It records, checks three more runs
+match, and commits the files. Then re-run "Simulator screenshots" (the bot's
+commit doesn't start it).
 
 After a deliberate visual change, update both sets: macOS locally
 (`npm run test:ui -- --update-snapshots=all`), then Linux with that workflow.
 
-The Playwright version is pinned in three places that must move together:
-`package.json` (`@playwright/test`) and the image tag in both workflow files.
+The Playwright version is pinned in four places that must move together:
+`package.json` (`@playwright/test`) and the image tag in all three workflow files.
