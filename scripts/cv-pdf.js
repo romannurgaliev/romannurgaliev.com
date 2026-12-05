@@ -3,8 +3,8 @@
 //   npm i --no-save playwright && npx playwright install chromium
 //   node scripts/cv-pdf.js
 // Set CHROMIUM_PATH to use an already installed Chromium instead.
-// Layout follows the old read.cv profile: dates in a narrow left column,
-// "Role at Company ↗" with a muted second line, contacts at the end.
+// One column: name, title and contacts on top; per job a bold role and a muted
+// "Company ↗ · Place · Dates" line.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const os = require('os');
@@ -12,7 +12,9 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://romannurgaliev.com';
 // Not on the home page any more, so it lives here
-const SUBTITLE = 'Product Designer in Almaty, Kazakhstan · Open to remote work or relocation';
+const SUBTITLE = 'Senior Product Designer in Almaty, Kazakhstan · Open to remote work or relocation';
+// PDF only: on the site the home bio sits right above #cv and does this job
+const SUMMARY = 'Product designer in fintech, crypto and health products, often as the first or only designer. I take products from zero to launch and design the hard states: billing, risk, irreversible payments, compliance.';
 // Entries that have a case page get a link to it
 const CASES = {
   'VPN service': 'vpn', 'Brighty': 'brighty', 'DeDust.io': 'dedust', 'donuts.tg': 'donuts',
@@ -44,74 +46,69 @@ const CONTACTS = [
   await src.close();
 
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  // "Oct 2025–Apr 2026" → "Oct 2025 — Apr 2026", "Present" → "Now", as on read.cv
-  const period = p => esc(p.replace(/\s*–\s*/g, ' — ').replace('Present', 'Now'));
+  // Case links get a ↗; it comes from full Inter (see @font-face), the site's font has no diagonal arrows
   const link = (text, href) => `<a href="${href}">${esc(text)}<span class="arrow">↗</span></a>`;
+  const meta = parts => parts.filter(Boolean).join(' · ');
 
+  // Layout after a one-column CV: bold role, then a muted "Company · Place · Dates" line.
+  // Site format "Product Designer · Remote" splits into role and place.
   const entry = (e, label) => {
     const slug = CASES[e.company];
     const company = slug ? link(e.company, `${SITE}/work/${slug}.html`) : esc(e.company);
-    // Site format "Product Designer · Remote" → title "Product Designer at X", second line "Remote".
-    // Side projects keep the project as the title and the role underneath.
-    let title, sub;
-    if (label === 'Side Projects') { title = company; sub = e.role; }
-    else {
-      const [role, place] = e.role.split(' · ');
-      title = `${esc(role)} at ${company}`; sub = place || '';
+    const [role, place] = e.role.split(' · ');
+    // Entries without bullets (Earlier, Education) take one line: "Role · Company · Year"
+    if (!e.bullets.length && !e.note) {
+      return `<div class="line"><b>${esc(role)}</b> · ${meta([company, place && esc(place), esc(e.period)])}</div>`;
     }
-    return `<div class="row entry">
-      <div class="date">${period(e.period)}</div>
-      <div>
-        <div class="title">${title}</div>
-        ${sub ? `<div class="sub">${esc(sub)}</div>` : ''}
-        ${e.bullets.length ? `<ul>${e.bullets.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
-      </div>
+    return `<div class="entry">
+      <div class="title">${esc(role)}</div>
+      <div class="meta">${meta([company, place && esc(place), esc(e.period)])}</div>
+      <ul>${e.bullets.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
     </div>`;
   };
+  // Header contacts: email and site as written, profiles by name
+  const contacts = CONTACTS.map(([k, v, href]) =>
+    `<a href="${href}">${esc(k === 'Email' || k === 'Website' ? v : k)}</a>`).join(' · ');
 
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>Roman Nurgaliev — CV</title>
 <style>
 @font-face { font-family: Inter; src: url('file://${ROOT}/fonts/InterVariable.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Inter; src: url('file://${ROOT}/scripts/inter-arrow.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2197; }
 @page { size: A4; margin: 15mm 20mm 15mm; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Inter, sans-serif; font-size: 9pt; line-height: 1.42; color: #111; letter-spacing: 0;
+body { font-family: Inter, sans-serif; font-size: 9.5pt; line-height: 1.42; color: #111; letter-spacing: 0;
   font-optical-sizing: auto; -webkit-print-color-adjust: exact; }
 a { color: inherit; text-decoration: none; }
-.arrow { font-size: 0.75em; margin-left: 2px; vertical-align: 0.35em; }
-header { margin-bottom: 24px; }
-h1 { font-size: 12.5pt; font-weight: 500; letter-spacing: -0.012em; line-height: 1.3; }
-.subtitle { color: #737373; margin-top: 2px; }
-.chip { display: inline-block; margin-top: 7px; padding: 1px 7px; border-radius: 6px;
-  background: rgba(17,17,17,.05); color: #737373; font-size: 8pt; }
-section { margin-top: 22px; }
-h2 { font-size: 9pt; font-weight: 500; margin-bottom: 14px; }
-.row { display: grid; grid-template-columns: 34mm 1fr; column-gap: 5mm; }
-.entry { margin-bottom: 13px; }
-li, .note { break-inside: avoid; }
-.title, .sub { break-after: avoid; }
-.note { break-before: avoid; }
-.contact { break-inside: avoid; }
+b { font-weight: 600; }
+.arrow { margin-left: 1px; }
+header { padding-bottom: 16px; border-bottom: 0.5pt solid #e2e2e2; }
+h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.022em; line-height: 1.15; }
+.subtitle { color: #737373; font-size: 11pt; margin-top: 4px; }
+.contacts { color: #737373; margin-top: 8px; }
+.summary { margin-top: 16px; }
+section { padding-top: 16px; }
+section + section { margin-top: 16px; border-top: 0.5pt solid #e2e2e2; }
+h2 { font-size: 7.5pt; font-weight: 600; color: #9a9a9a; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 12px; }
+.entry { margin-bottom: 14px; }
 .entry:last-child { margin-bottom: 0; }
-.date { color: #737373; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sub { color: #737373; }
-ul { list-style: none; margin-top: 5px; }
-li { padding-left: 10px; text-indent: -10px; margin-top: 1.5px; }
-li::before { content: "–"; display: inline-block; width: 10px; text-indent: 0; color: #9a9a9a; }
-.note { color: #737373; margin-top: 5px; }
-.contact .row { margin-bottom: 5px; }
-.contact .date { white-space: normal; }
+.title { font-size: 10.5pt; font-weight: 600; letter-spacing: -0.011em; }
+.meta { color: #737373; margin-top: 1px; }
+.title, .meta { break-after: avoid; }
+ul { list-style: none; margin-top: 6px; }
+li { padding-left: 10px; text-indent: -10px; margin-top: 2px; break-inside: avoid; }
+li::before { content: "–"; display: inline-block; width: 10px; text-indent: 0; }
+.note { color: #737373; margin-top: 6px; break-inside: avoid; break-before: avoid; }
+.line + .line { margin-top: 5px; }
 </style></head><body>
 <header>
   <h1>Roman Nurgaliev</h1>
   <div class="subtitle">${esc(SUBTITLE)}</div>
-  <a class="chip" href="${SITE}">romannurgaliev.com</a>
+  <div class="contacts">${contacts}</div>
 </header>
+<p class="summary">${esc(SUMMARY)}</p>
 ${data.map(s => `<section><h2>${esc(s.label)}</h2>${s.entries.map(e => entry(e, s.label)).join('')}</section>`).join('')}
-<section class="contact"><h2>Contact</h2>
-${CONTACTS.map(([k, v, href]) => `<div class="row"><div class="date">${k}</div><div>${link(v, href)}</div></div>`).join('')}
-</section>
 </body></html>`;
   // Loaded from a file so the page may read the local Inter font
   const tmp = path.join(os.tmpdir(), 'cv-print.html');
