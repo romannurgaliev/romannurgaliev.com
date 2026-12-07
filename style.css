@@ -208,9 +208,9 @@ button {
 
 /* M — base UI and body text */
 .case-card .case-desc,
+.cv-table,
 .cv-entry-company,
 .cv-entry-role,
-.cv-entry-result,
 .cv-entry-list li,
 .cv-entry-note,
 .case-pager-label,
@@ -285,7 +285,8 @@ button {
 }
 
 /* Numbers that line up */
-.cv-entry-period {
+.cv-entry-period,
+.cv-row-years {
   font-variant-numeric: tabular-nums;
 }
 
@@ -398,8 +399,10 @@ body.two-col {
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-.sidebar-cv {
-  margin-top: 4px;
+.sidebar-links {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
 }
 
 /* Date of the last content change, under the name; desktop only */
@@ -817,7 +820,43 @@ a.contact-link {
   margin-top: 8px;
 }
 
-/* Home page CV: one line per role, "Years · Company · Role · Result".
+/* Home page CV: a table like benji.org. Section label on the left,
+   "Company, result" in the middle, years on the right. Each row is a
+   subgrid, so the three columns line up across every row */
+.cv-table {
+  display: grid;
+  grid-template-columns: 128px 1fr auto;
+  column-gap: 24px;
+  row-gap: 8px;
+  margin-bottom: 56px;
+  color: var(--text-muted);
+}
+
+/* display: grid would otherwise override the hidden attribute (Earlier) */
+.cv-table[hidden] {
+  display: none;
+}
+
+.cv-table-label {
+  grid-column: 1;
+}
+
+.cv-row {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.cv-row-name {
+  color: var(--text);
+}
+
+.cv-row-years {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* PDF CV (cv-print.html): one line per role, "Years · Company · Role · Result".
    Plain inline text so a long line wraps like a sentence */
 .cv-entry--inline {
   margin-bottom: 8px;
@@ -826,10 +865,6 @@ a.contact-link {
 .cv-entry--inline > span + span::before {
   content: "· ";
   color: var(--text-muted);
-}
-
-.cv-entry-result {
-  color: var(--text);
 }
 
 /* ============================================================
@@ -900,8 +935,7 @@ body.case-page {
   padding: 0;
 }
 
-.case-page .sidebar-email,
-.case-page .sidebar-cv {
+.case-page .sidebar-links {
   display: none;
 }
 
@@ -1824,8 +1858,7 @@ body.case-page {
     gap: 16px;
   }
 
-  .sidebar-email,
-  .sidebar-cv,
+  .sidebar-links,
   .sidebar-updated {
     display: none;
   }

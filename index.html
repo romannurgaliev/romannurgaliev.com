@@ -68,7 +68,7 @@
   <aside class="sidebar animate">
     <div class="sidebar-top">
       <a class="sidebar-name" href="#home">Roman Nurgaliev</a>
-      <p class="sidebar-updated">Updated <time datetime="2026-12-06">Dec 6, 2026</time></p>
+      <p class="sidebar-updated">Updated <time datetime="2026-12-07">Dec 7, 2026</time></p>
 
       <nav class="sidebar-nav" aria-label="Main">
         <a href="#home" class="active" aria-current="true">Home</a>
@@ -77,8 +77,10 @@
       </nav>
     </div>
 
-    <button type="button" class="sidebar-email" data-copy="romannurgaliev@gmail.com" aria-label="Copy email romannurgaliev@gmail.com">romannurgaliev@gmail.com</button>
-    <a class="sidebar-cv" href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <div class="sidebar-links">
+      <button type="button" class="sidebar-email" data-copy="romannurgaliev@gmail.com" aria-label="Copy email romannurgaliev@gmail.com">romannurgaliev@gmail.com</button>
+      <a class="sidebar-cv" href="/cv.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
   </aside>
 
   <main class="content animate delay-1" id="main">
@@ -207,89 +209,65 @@
         <a class="cv-download" href="cv.pdf" download="Roman-Nurgaliev-CV.pdf">Download PDF</a>
       </div>
 
-        <!-- One line per role. The full CV with bullets is cv-print.html, the source of cv.pdf -->
-        <section class="cv-section">
-          <p class="cv-section-label">Experience</p>
+        <!-- One row per role: "Company, result" and years on the right. The full CV with bullets is cv-print.html, the source of cv.pdf -->
+        <section class="cv-table">
+          <p class="cv-table-label">Experience</p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2026 – now</span>
-            <span class="cv-entry-company">VPN service</span>
-            <span class="cv-entry-role">Product Designer</span>
-            <span class="cv-entry-result">275K+ monthly users</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">VPN service,</span> 275K+ monthly users</span>
+            <span class="cv-row-years">2026 – now</span>
           </p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2025 – 2026</span>
-            <span class="cv-entry-company">Brighty</span>
-            <span class="cv-entry-role">Product Designer</span>
-            <span class="cv-entry-result">50x-leverage trading terminal taken to public release</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">Brighty,</span> 50x-leverage trading terminal taken to public release</span>
+            <span class="cv-row-years">2025 – 2026</span>
           </p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2025</span>
-            <span class="cv-entry-company">DeDust.io</span>
-            <span class="cv-entry-role">Product Designer</span>
-            <span class="cv-entry-result">Quest Hub with 100K+ participants</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">DeDust.io,</span> Quest Hub with 100K+ participants</span>
+            <span class="cv-row-years">2025</span>
           </p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2024</span>
-            <span class="cv-entry-company">donuts.tg</span>
-            <span class="cv-entry-role">Founding Product Designer</span>
-            <span class="cv-entry-result">Crypto payment gateway, zero to live merchant payments</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">donuts.tg,</span> Crypto payment gateway, zero to live merchant payments</span>
+            <span class="cv-row-years">2024</span>
           </p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2021 – 2024</span>
-            <span class="cv-entry-company">Antara Health</span>
-            <span class="cv-entry-role">Founding Product Designer</span>
-            <span class="cv-entry-result">206 → 800 patients per clinician</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">Antara Health,</span> 206 → 800 patients per clinician</span>
+            <span class="cv-row-years">2021 – 2024</span>
           </p>
         </section>
 
-        <section class="cv-section">
-          <p class="cv-section-label">Side Projects</p>
+        <section class="cv-table">
+          <p class="cv-table-label">Side Projects</p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2018 – 2022</span>
-            <span class="cv-entry-company">Дизайн Такой</span>
-            <span class="cv-entry-role">Co-host</span>
-            <span class="cv-entry-result">61 episodes, 482K plays</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">Дизайн Такой,</span> design podcast, 61 episodes, 482K plays</span>
+            <span class="cv-row-years">2018 – 2022</span>
           </p>
         </section>
 
         <!-- Hidden on the site to keep focus on recent work; the PDF takes it from cv-print.html -->
-        <section class="cv-section" hidden>
-          <p class="cv-section-label">Earlier</p>
+        <section class="cv-table" hidden>
+          <p class="cv-table-label">Earlier</p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2019 – 2020</span>
-            <span class="cv-entry-company">True Engineering</span>
-            <span class="cv-entry-role">UX Designer</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">True Engineering,</span> UX Designer</span>
+            <span class="cv-row-years">2019 – 2020</span>
           </p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2017 – 2018</span>
-            <span class="cv-entry-company">WAFL</span>
-            <span class="cv-entry-role">Designer</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">WAFL,</span> Designer</span>
+            <span class="cv-row-years">2017 – 2018</span>
           </p>
 
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2016 – 2017</span>
-            <span class="cv-entry-company">Lighthouse Film Lab</span>
-            <span class="cv-entry-role">Designer</span>
+          <p class="cv-row">
+            <span class="cv-row-what"><span class="cv-row-name">Lighthouse Film Lab,</span> Designer</span>
+            <span class="cv-row-years">2016 – 2017</span>
           </p>
         </section>
 
-        <section class="cv-section">
-          <p class="cv-section-label">Education</p>
-
-          <p class="cv-entry cv-entry--inline">
-            <span class="cv-entry-period">2013</span>
-            <span class="cv-entry-company">Novosibirsk State University</span>
-            <span class="cv-entry-role">Economics</span>
-          </p>
-        </section>
     </section>
 
     <section id="contact" class="section contact">
