@@ -51,7 +51,7 @@ Layout:
 
 ## 4. Content (current)
 
-Home bio: two short first-person paragraphs that describe the work instead of naming companies (the names are unknown to recruiters); each description links to its case page: "I'm a product designer in fintech and B2B. Now I design the apps and web account for a VPN with 275K+ monthly users. / Before that, I designed a crypto trading terminal through to public release, checkout and a merchant dashboard for a crypto payment gateway, and patient and clinician apps for a virtual primary care service." Under the name in the sidebar: "Updated <date>" (home page only). Every email on the site copies on click; no mailto links.
+Home bio: two short first-person paragraphs that describe the work instead of naming companies (the names are unknown to recruiters); each description links to its case page: "I'm a product designer in fintech and B2B. Now I design the apps and web account for a VPN with 275K+ monthly users. / Before that, I designed a crypto trading terminal through to public release, checkout and a merchant dashboard for a crypto payment gateway, and patient and clinician apps for a virtual primary care service." Every email on the site copies on click; no mailto links.
 
 Cases, in display order. **The order is deliberate** (fintech and B2B first, the podcast last) and the "Previous / Up next" links at the bottom of case pages follow it.
 

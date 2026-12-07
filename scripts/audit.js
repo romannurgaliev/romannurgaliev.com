@@ -160,8 +160,6 @@ const normalise = s => s.replace(/\s+/g, ' ').replace(/(href|src)="(?:\.\.\/|\/)
 
 const sidebarOf = s => normalise(block(s, /<aside class="sidebar[\s\S]*?<\/aside>/)
   .replace(/ class="active"( aria-current="true")?/g, '')
-  // The "Updated" date lives on index.html only (see CLAUDE.md)
-  .replace(/<p class="sidebar-updated">[\s\S]*?<\/p>/, '')
   .replace(/href="#(home|cv|contact)"/g, (m, id) => `href="/${id === 'home' ? '' : '#' + id}"`));
 const footerOf = s => normalise(block(s, /<footer class="site-footer[\s\S]*?<\/footer>/));
 const headOf = s => normalise(block(s, /<head>[\s\S]*?<\/head>/)

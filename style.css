@@ -190,7 +190,6 @@ button {
 /* S — meta, labels, years */
 .sidebar-email,
 .sidebar-cv,
-.sidebar-updated,
 .skip-link,
 .cv-download,
 .cv-section-label,
@@ -403,12 +402,6 @@ body.two-col {
   display: flex;
   align-items: baseline;
   gap: 16px;
-}
-
-/* Date of the last content change, under the name; desktop only */
-.sidebar-updated {
-  margin-top: 4px;
-  color: var(--text-muted);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1858,8 +1851,7 @@ body.case-page {
     gap: 16px;
   }
 
-  .sidebar-links,
-  .sidebar-updated {
+  .sidebar-links {
     display: none;
   }
 
