@@ -190,6 +190,7 @@ button {
 /* S — meta, labels, years */
 .sidebar-email,
 .sidebar-cv,
+.sidebar-updated,
 .skip-link,
 .cv-download,
 .cv-section-label,
@@ -228,7 +229,6 @@ button {
 /* L — lead text, name and navigation, card titles, contact values, case copy */
 .sidebar-name,
 .sidebar-nav a,
-.home-bio,
 .case-lead,
 .contact-bio,
 .contact-link-label,
@@ -241,7 +241,8 @@ button {
   letter-spacing: var(--ls-l);
 }
 
-/* Body — case copy, fluid between 17 and 20px */
+/* Body — case copy and the home bio, fluid between 17 and 20px */
+.home-bio,
 .case-section p,
 .case-section li {
   font-size: var(--fs-body);
@@ -368,9 +369,9 @@ body.two-col {
   }
 
   /* The bio opens the home page: first line on the name's baseline
-     (20px, lh 1.45) */
+     (Body size, lh 1.55) */
   .home-bio {
-    margin-top: calc(var(--baseline) - 24px - 21.8px);
+    margin-top: calc(var(--baseline) - 24px - 1.139em);
   }
 
   .section-title {
@@ -399,6 +400,12 @@ body.two-col {
 
 .sidebar-cv {
   margin-top: 4px;
+}
+
+/* Date of the last content change, under the name; desktop only */
+.sidebar-updated {
+  margin-top: 4px;
+  color: var(--text-muted);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -644,8 +651,7 @@ a.case-card .case-title {
 }
 
 .home-bio {
-  color: var(--text-muted);
-  line-height: 1.45;
+  color: var(--text);
   text-wrap: pretty;
   max-width: 28em;
 }
@@ -1077,6 +1083,7 @@ body.case-page {
   margin-bottom: 16px;
 }
 
+.home-bio p + p,
 .case-section p + p,
 .case-section p + ul,
 .case-section ul + p {
@@ -1182,11 +1189,13 @@ body.case-page {
 }
 
 /* Links inside running text stay marked; hover darkens the line */
+.home-bio a,
 .case-section a {
   text-decoration-color: var(--text-muted);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .home-bio a:hover,
   .case-section a:hover {
     text-decoration-color: currentColor;
   }
@@ -1816,7 +1825,8 @@ body.case-page {
   }
 
   .sidebar-email,
-  .sidebar-cv {
+  .sidebar-cv,
+  .sidebar-updated {
     display: none;
   }
 
@@ -1878,11 +1888,6 @@ body.case-page {
   .contact-link {
     flex-direction: column;
     gap: 0;
-  }
-
-  /* Phones: shorter bio, so the case list shows up sooner */
-  .home-bio-extra {
-    display: none;
   }
 
   /* Phones copy the system of jakub.kr and emilkowal.ski: one text size,

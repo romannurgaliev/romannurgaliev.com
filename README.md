@@ -51,7 +51,7 @@ Layout:
 
 ## 4. Content (current)
 
-Home bio: "I design fintech and B2B products: trading, payments, billing, business onboarding, and internal tools, often as the only designer on the team. I work closely with engineers, compliance, clinicians, and merchants. Now I'm building a VPN for networks where Surfshark doesn't work." (On phones the middle sentence is hidden.)
+Home bio: two short first-person paragraphs that describe the work instead of naming companies (the names are unknown to recruiters); each description links to its case page: "I'm a product designer in fintech and B2B. Now I design the apps and web account for a VPN with 275K+ monthly users. / Before that, I designed a crypto trading terminal through to public release, checkout and a merchant dashboard for a crypto payment gateway, and patient and clinician apps for a virtual primary care service." Under the name in the sidebar: "Updated <date>" (home page only). Every email on the site copies on click; no mailto links.
 
 Cases, in display order. **The order is deliberate** (fintech and B2B first, the podcast last) and the "Previous / Up next" links at the bottom of case pages follow it.
 
@@ -65,7 +65,7 @@ Cases, in display order. **The order is deliberate** (fintech and B2B first, the
 | 6 | Дизайн Такой — Podcast | Dec 2018–Dec 2022 | Co-host | Audio & YouTube, in Russian | Co-hosted Russian-language design podcast: 61 episodes, 482K plays, 101K listeners; the most-listened podcast in DevCrowd's 2023 survey of product designers. |
 
 Facts that look odd but are intentional:
-- **The VPN company is never named**, anywhere on the site. Don't suggest naming it. (The bio mentions Surfshark as a competitor, not the employer.)
+- **The VPN company is never named**, anywhere on the site. Don't suggest naming it.
 - **donuts.tg closed** in December 2024 (merchants needed networks beyond TON; the next step needed a banking license). The CV says so.
 - **Years appear on case pages and in the CV, not on home cards.**
 - **The podcast is in Russian** and has a different meta layout from the other cases.

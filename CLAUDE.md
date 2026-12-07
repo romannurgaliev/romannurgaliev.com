@@ -82,7 +82,7 @@ Colors — never hardcode a color in style.css outside `:root`:
 
 Font: Inter Variable, self-hosted and preloaded. No Google Fonts, no other typefaces.
 
-Type scale — seven steps, two weights (400 and 500). Nothing else in style.css (exceptions: `.home-bio` uses line-height 1.45; on phones the home page text — bio, section labels, case list, contact text and links — is 18px / 1.45 / −0.014em, paragraphs 1.6; phone home layout copies jakub.kr / emilkowal.ski: 24px margins, 64px between sections, 20px label→content and between rows, dark title over muted line, no dividers, no full-screen gaps):
+Type scale — seven steps, two weights (400 and 500). Nothing else in style.css (exceptions: on phones the home page text — bio, section labels, case list, contact text and links — is 18px / 1.45 / −0.014em, paragraphs 1.6; phone home layout copies jakub.kr / emilkowal.ski: 24px margins, 64px between sections, 20px label→content and between rows, dark title over muted line, no dividers, no full-screen gaps):
 
 | Step | Size | Line height | Tracking | Used for |
 |---|---|---|---|---|
@@ -112,6 +112,10 @@ No `text-transform: uppercase` and no decorative `letter-spacing` anywhere in st
 ---
 
 ## Content
+
+Home bio (`div.home-bio`, above the cards): 2 short paragraphs of plain prose, first person, no headings or buttons — now (what I do, for whom), then before. Say what was designed, not company names: the names mean nothing to recruiters. The description of each piece of work links to its case page (e.g. "crypto trading terminal" → brighty). No location or email: they're in #contact. Keep it short — on phones it is the whole first screen. Set in Body, `--text`; links keep a muted underline like links in case copy. Every fact comes from the cards, #cv or the case pages. Any email on the site is a `data-copy` button, never `mailto:`.
+
+"Updated" date: `p.sidebar-updated` under the name in the sidebar, index.html only (case pages don't carry it; hidden in the top bar ≤768). **Update it on every content change to index.html**, together with the sitemap `lastmod`.
 
 Home cards, in this order (the order is deliberate — fintech and B2B first). Years are shown on case pages only, not on cards:
 
@@ -175,6 +179,7 @@ No templating, so these are copied by hand — update every copy:
 - Pager: all work/*.html and 404.html
 - Phone case list (`nav.home-index` in index.html): same links, order and titles as the home cards
 - `sitemap.xml` `lastmod`: update by hand when a page changes
+- Sidebar "Updated" date (index.html only): update on every content change to index.html
 - `README.md` repeats the case table, section headings and declined ideas: update it when they change
 - `_redirects` hides every repo-only top-level file (`node scripts/audit.js` checks); add new notes and tooling there
 
